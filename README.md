@@ -215,31 +215,6 @@ python compare.py
 - **Keyword**: Only finds exact phrase matches
 - **Semantic**: Finds "kubernetes", "docker", "devops", "CI/CD"
 
-## 🎓 What I Learned
-
-### Key Insights About Vector Databases
-
-1. **Embeddings Capture Meaning**: 384-dimensional numbers encode semantic relationships
-2. **Similarity = Geometry**: Vector proximity represents conceptual similarity
-3. **Index Types Matter**: HNSW enables fast approximate search at scale
-4. **Quality > Quantity**: Good chunking and embeddings beat more data
-
-### Production Considerations
-
-- **Scaling**: HNSW handles millions of vectors efficiently
-- **Memory**: 384 dims × 1M vectors = ~1.5GB (float32)
-- **Updates**: Chroma supports incremental additions/deletions
-- **Replication**: Vector databases need sharding for large scale
-
-### When to Use Different Index Types
-
-| Index Type | Best For | Pros | Cons |
-|------------|-----------|------|------|
-| **Flat (Brute Force)** | Small datasets (<10K) | Exact results | Slow O(n) search |
-| **IVF (Inverted File)** | Medium datasets (10K-1M) | Good balance | Complex tuning |
-| **HNSW** | Large datasets (>1M) | Fast, scalable | Memory intensive |
-
-Chroma uses HNSW by default - excellent for most production use cases.
 
 ## 📚 Educational Modules
 
