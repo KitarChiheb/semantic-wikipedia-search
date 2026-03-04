@@ -116,12 +116,15 @@ def fetch_article(title: str, wiki_wiki: wikipediaapi.Wikipedia) -> Dict:
             return None
             
         # Extract structured information
+        # wikipediaapi returns a list of Section objects, so we pull titles explicitly
+        sections = [section.title for section in page.sections]
+
         article_data = {
             "title": title,
             "summary": page.summary[:500] + "..." if len(page.summary) > 500 else page.summary,
             "content": page.text,
             "url": page.fullurl,
-            "sections": list(page.sections.keys()),
+            "sections": sections,
             "length": len(page.text),
             "fetch_timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         }
@@ -211,7 +214,11 @@ def fetch_bulk_articles(titles: List[str], data_dir: str = "data/raw_articles") 
     print(f"✅ Successfully fetched: {len(articles)}/{len(titles)} articles")
     print(f"❌ Failed: {len(failed_articles)} articles")
     print(f"📈 Success rate: {len(articles) / len(titles) * 100:.1f}%")
-    print(f"📄 Average article length: {sum(a['length'] for a in articles) / len(articles):.0f} chars")
+    if articles:
+        avg_length = sum(a['length'] for a in articles) / len(articles)
+        print(f"📄 Average article length: {avg_length:.0f} chars")
+    else:
+        print("📄 Average article length: N/A (no successful fetches)")
     print(f"💾 Saved to: {data_path.absolute()}")
     
     if failed_articles:

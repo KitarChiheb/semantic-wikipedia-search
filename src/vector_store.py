@@ -371,7 +371,7 @@ class VectorStore:
             "name": collection.name,
             "count": count,
             "embedding_dim": embedding_dim,
-            "id": collection.id
+            "id": str(collection.id)
         }
         
         print(f"📋 Name: {stats['name']}")

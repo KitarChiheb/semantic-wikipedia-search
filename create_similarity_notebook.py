@@ -1,6 +1,7 @@
-import json
+import nbformat as nbf
 from pathlib import Path
 
+nb = nbf.v4.new_notebook()
 cells = []
 
 intro_md = """# 🔎 Semantic Similarity Exploration
@@ -381,69 +382,47 @@ summary_md = """## ✅ Key takeaways
 3. Extend the metric comparison to include approximate nearest-neighbor indexes from `vector_store.py`.
 """
 
-def make_markdown_cell(source: str) -> dict:
-    return {
-        "cell_type": "markdown",
-        "metadata": {},
-        "source": source.splitlines(keepends=True)
-    }
+cells.append(nbf.v4.new_markdown_cell(intro_md))
+cells.append(nbf.v4.new_markdown_cell(usage_md))
+cells.append(nbf.v4.new_code_cell(setup_code))
+cells.append(nbf.v4.new_markdown_cell(section_vectors_md))
+cells.append(nbf.v4.new_code_cell(example_vectors_code))
+cells.append(nbf.v4.new_markdown_cell(section_angles_md))
+cells.append(nbf.v4.new_code_cell(angle_code))
+cells.append(nbf.v4.new_markdown_cell(section_corpus_md))
+cells.append(nbf.v4.new_code_cell(snippets_code))
+cells.append(nbf.v4.new_markdown_cell(section_embeddings_md))
+cells.append(nbf.v4.new_code_cell(embedding_code))
+cells.append(nbf.v4.new_markdown_cell(section_matrix_md))
+cells.append(nbf.v4.new_code_cell(matrix_code))
+cells.append(nbf.v4.new_markdown_cell(section_dimred_md))
+cells.append(nbf.v4.new_code_cell(dimred_code))
+cells.append(nbf.v4.new_markdown_cell(section_metrics_md))
+cells.append(nbf.v4.new_code_cell(search_code))
+cells.append(nbf.v4.new_markdown_cell(section_chunking_md))
+cells.append(nbf.v4.new_code_cell(chunking_code))
+cells.append(nbf.v4.new_markdown_cell(summary_md))
 
-
-def make_code_cell(source: str) -> dict:
-    return {
-        "cell_type": "code",
-        "metadata": {},
-        "execution_count": None,
-        "outputs": [],
-        "source": source.splitlines(keepends=True)
-    }
-
-
-cells.append(make_markdown_cell(intro_md))
-cells.append(make_markdown_cell(usage_md))
-cells.append(make_code_cell(setup_code))
-cells.append(make_markdown_cell(section_vectors_md))
-cells.append(make_code_cell(example_vectors_code))
-cells.append(make_markdown_cell(section_angles_md))
-cells.append(make_code_cell(angle_code))
-cells.append(make_markdown_cell(section_corpus_md))
-cells.append(make_code_cell(snippets_code))
-cells.append(make_markdown_cell(section_embeddings_md))
-cells.append(make_code_cell(embedding_code))
-cells.append(make_markdown_cell(section_matrix_md))
-cells.append(make_code_cell(matrix_code))
-cells.append(make_markdown_cell(section_dimred_md))
-cells.append(make_code_cell(dimred_code))
-cells.append(make_markdown_cell(section_metrics_md))
-cells.append(make_code_cell(search_code))
-cells.append(make_markdown_cell(section_chunking_md))
-cells.append(make_code_cell(chunking_code))
-cells.append(make_markdown_cell(summary_md))
-
-notebook = {
-    "cells": cells,
-    "metadata": {
-        "kernelspec": {
-            "display_name": "Python 3",
-            "language": "python",
-            "name": "python3"
-        },
-        "language_info": {
-            "name": "python",
-            "version": "3.10",
-            "mimetype": "text/x-python",
-            "codemirror_mode": {"name": "ipython", "version": 3},
-            "pygments_lexer": "ipython3",
-            "nbconvert_exporter": "python"
-        }
+nb["cells"] = cells
+nb["metadata"] = {
+    "kernelspec": {
+        "display_name": "Python 3",
+        "language": "python",
+        "name": "python3"
     },
-    "nbformat": 4,
-    "nbformat_minor": 5
+    "language_info": {
+        "name": "python",
+        "version": "3.10",
+        "mimetype": "text/x-python",
+        "codemirror_mode": {"name": "ipython", "version": 3},
+        "pygments_lexer": "ipython3",
+        "nbconvert_exporter": "python"
+    }
 }
 
 dest = Path("notebooks/similarity_exploration.ipynb")
 dest.parent.mkdir(parents=True, exist_ok=True)
 with dest.open("w", encoding="utf-8") as f:
-    json.dump(notebook, f, ensure_ascii=False, indent=2)
+    nbf.write(nb, f)
 
 print(f"Notebook written to {dest.resolve()}")
